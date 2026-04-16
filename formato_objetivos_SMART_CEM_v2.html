@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planificación de Objetivos · CEM Esquina</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --azul: #1A3A5C;
+  --azul-mid: #2B5F8E;
+  --azul-light: #E8F1F8;
+  --azul-border: #B8D0E8;
+  --verde: #1D7A5F;
+  --verde-light: #E6F4F0;
+  --amber: #92580A;
+  --amber-light: #FDF3E3;
+  --rojo-light: #FDF0EF;
+  --rojo: #B03A2E;
+  --gray-50: #F8F7F5;
+  --gray-100: #EDEBE6;
+  --gray-200: #D5D2CB;
+  --gray-400: #9B9890;
+  --gray-600: #5C5B56;
+  --gray-900: #1E1D1A;
+  --border: rgba(0,0,0,0.09);
+  --r: 10px;
+  --r-lg: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--gray-50);
+  color: var(--gray-900);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ── NAV STEPS ── */
+.nav-bar {
+  background: var(--azul);
+  padding: .75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-title {
+  font-size: 13px;
+  font-family: 'DM Mono', monospace;
+  color: rgba(255,255,255,.55);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.steps {
+  display: flex;
+  gap: 4px;
+}
+.step-btn {
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  padding: 5px 14px;
+  border-radius: 99px;
+  border: 1px solid rgba(255,255,255,.2);
+  background: transparent;
+  color: rgba(255,255,255,.55);
+  cursor: pointer;
+  transition: all .15s;
+}
+.step-btn:hover { border-color: rgba(255,255,255,.5); color: white; }
+.step-btn.act { background: white; color: var(--azul); border-color: white; font-weight: 500; }
+
+/* ── SECTIONS ── */
+.section { display: none; max-width: 820px; margin: 0 auto; padding: 2.5rem 2rem 5rem; }
+.section.active { display: block; }
+
+/* ── INTRO HEADER ── */
+.intro-eyebrow {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--azul-mid);
+  margin-bottom: .5rem;
+}
+.intro-title {
+  font-family: 'Lora', serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--azul);
+  line-height: 1.25;
+  margin-bottom: .75rem;
+}
+.intro-lead {
+  font-size: 16px;
+  color: var(--gray-600);
+  max-width: 600px;
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+/* ── CARDS ── */
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--azul);
+  margin-bottom: .75rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-title .ico {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: var(--azul-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* ── SMART LETTERS ── */
+.smart-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 1.5rem 0;
+}
+@media(max-width:600px){ .smart-grid { grid-template-columns: 1fr 1fr; } }
+.smart-cell {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1rem;
+  border-top: 3px solid var(--azul-mid);
+}
+.smart-letter {
+  font-family: 'Lora', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--azul);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.smart-word {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--azul-mid);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.smart-desc { font-size: 12px; color: var(--gray-600); line-height: 1.5; }
+
+/* ── COMPARACIÓN BIEN/MAL ── */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 1rem;
+}
+@media(max-width:540px){ .compare-grid { grid-template-columns: 1fr; } }
+.compare-box {
+  border-radius: var(--r);
+  padding: 1rem 1.1rem;
+}
+.compare-box.mal { background: var(--rojo-light); border-left: 3px solid var(--rojo); }
+.compare-box.bien { background: var(--verde-light); border-left: 3px solid var(--verde); }
+.compare-label {
+  font-size: 10px;
+  font-family: 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 6px;
+}
+.compare-box.mal .compare-label { color: var(--rojo); }
+.compare-box.bien .compare-label { color: var(--verde); }
+.compare-text { font-size: 13px; color: var(--gray-600); line-height: 1.55; }
+.compare-text strong { color: var(--gray-900); font-weight: 500; }
+
+/* ── EJEMPLOS ── */
+.ejemplo-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+.ejemplo-head {
+  background: var(--azul-light);
+  padding: .75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.ejemplo-area {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--azul);
+  flex: 1;
+}
+.ejemplo-badge {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--azul-mid);
+  color: white;
+  font-family: 'DM Mono', monospace;
+}
+.ejemplo-chev { font-size: 11px; color: var(--azul-mid); transition: transform .2s; }
+.ejemplo-chev.open { transform: rotate(180deg); }
+.ejemplo-body { display: none; padding: 1.1rem 1.25rem; }
+.ejemplo-body.open { display: block; }
+.ej-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ej-table th {
+  background: var(--gray-50);
+  padding: 7px 10px;
+  text-align: left;
+  font-size: 10px;
+  font-family: 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--gray-400);
+  border-bottom: 1px solid var(--border);
+}
+.ej-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--gray-100);
+  color: var(--gray-600);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.ej-table td:first-child { color: var(--gray-900); font-weight: 500; width: 130px; }
+.ej-table tr:last-child td { border-bottom: none; }
+
+/* ── SECCIÓN 3: FORMATO ── */
+.form-header {
+  background: var(--azul);
+  color: white;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  padding: 1.5rem;
+  margin-bottom: 0;
+}
+.form-header h2 { font-family: 'Lora', serif; font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+.form-header p { font-size: 13px; color: rgba(255,255,255,.6); }
+.form-body {
+  background: white;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+@media(max-width:540px){ .field-row { grid-template-columns: 1fr; } }
+.field-row.full { grid-template-columns: 1fr; }
+
+.field label {
+  display: block;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--gray-400);
+  margin-bottom: 5px;
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--gray-900);
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color .15s;
+  resize: vertical;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--azul-mid);
+  background: white;
+}
+.field textarea { min-height: 80px; }
+
+.obj-block {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+.obj-block-head {
+  background: var(--gray-50);
+  padding: .875rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+.obj-block-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--azul);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.period-badge {
+  font-size: 10px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-family: 'DM Mono', monospace;
+}
+.pb-corto { background: var(--verde-light); color: var(--verde); }
+.pb-medio { background: var(--azul-light); color: var(--azul-mid); }
+.pb-largo { background: var(--amber-light); color: var(--amber); }
+.obj-block-body { padding: 1.25rem; }
+
+.obj-item {
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1rem;
+  margin-bottom: 10px;
+  background: var(--gray-50);
+  position: relative;
+}
+.obj-item-num {
+  position: absolute;
+  top: 10px; right: 12px;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  color: var(--gray-400);
+}
+.obj-sub-label {
+  font-size: 10px;
+  font-family: 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--gray-400);
+  margin: 10px 0 4px;
+}
+.obj-sub-label:first-child { margin-top: 0; }
+.obj-input {
+  width: 100%;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--gray-900);
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: 7px;
+  padding: 8px 10px;
+  outline: none;
+  transition: border-color .15s;
+  resize: vertical;
+}
+.obj-input:focus { border-color: var(--azul-mid); }
+.obj-input.ta { min-height: 60px; }
+
+.tag-input-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: 7px;
+  padding: 6px 8px;
+  cursor: text;
+  min-height: 40px;
+  align-items: center;
+}
+.tag-input-wrap:focus-within { border-color: var(--azul-mid); }
+.tag-pill {
+  font-size: 12px;
+  padding: 2px 8px 2px 10px;
+  background: var(--azul-light);
+  color: var(--azul);
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.tag-pill button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--azul-mid);
+  font-size: 13px;
+  padding: 0;
+  line-height: 1;
+}
+.tag-input {
+  border: none;
+  outline: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--gray-900);
+  background: transparent;
+  min-width: 120px;
+  flex: 1;
+}
+
+.add-obj-btn {
+  width: 100%;
+  padding: 9px;
+  border: 1px dashed var(--gray-200);
+  border-radius: var(--r);
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--gray-400);
+  cursor: pointer;
+  transition: all .15s;
+  margin-top: 4px;
+}
+.add-obj-btn:hover { border-color: var(--azul-mid); color: var(--azul-mid); background: var(--azul-light); }
+
+.print-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto;
+  padding: 12px 28px;
+  background: var(--azul);
+  color: white;
+  border: none;
+  border-radius: 99px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .15s;
+}
+.print-btn:hover { background: var(--azul-mid); }
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.5rem 0;
+}
+
+.info-box {
+  background: var(--azul-light);
+  border-left: 3px solid var(--azul-mid);
+  border-radius: 0 var(--r) var(--r) 0;
+  padding: .875rem 1rem;
+  font-size: 13px;
+  color: var(--azul);
+  margin-bottom: 1.25rem;
+  line-height: 1.6;
+}
+
+.next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 22px;
+  background: var(--azul);
+  color: white;
+  border: none;
+  border-radius: 99px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .15s;
+  margin-top: 1.5rem;
+}
+.next-btn:hover { background: var(--azul-mid); }
+
+/* ── DIAGNÓSTICO INICIAL ── */
+.diag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--verde-light);
+  border: 1px solid #8ECAB8;
+  border-radius: 99px;
+  padding: 5px 14px 5px 10px;
+  font-size: 12px;
+  font-family: 'DM Mono', monospace;
+  color: var(--verde);
+  margin-bottom: 2.25rem;
+}
+.diag-pill::before {
+  content: '';
+  width: 8px; height: 8px;
+  background: var(--verde);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: 2.5rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px; top: 14px; bottom: 14px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--azul-border), var(--gray-200));
+  border-radius: 2px;
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 1.75rem;
+}
+.tl-item:last-child { margin-bottom: 0; }
+.tl-dot {
+  position: absolute;
+  left: -1.73rem; top: 5px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: white;
+  border: 2.5px solid var(--gray-200);
+}
+.tl-dot.done  { background: var(--verde); border-color: var(--verde); box-shadow: 0 0 0 3px var(--verde-light); }
+.tl-dot.now   { background: var(--azul-mid); border-color: var(--azul-mid); box-shadow: 0 0 0 4px var(--azul-light); }
+.tl-dot.next  { background: white; border-color: var(--gray-200); }
+
+.tl-fecha {
+  font-size: 10px;
+  font-family: 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--gray-400);
+  margin-bottom: 3px;
+}
+.tl-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gray-900);
+  margin-bottom: 5px;
+}
+.tl-desc {
+  font-size: 13.5px;
+  color: var(--gray-600);
+  line-height: 1.65;
+}
+.tl-badge {
+  display: inline-block;
+  margin-top: 7px;
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-family: 'DM Mono', monospace;
+}
+.tl-badge.done    { background: var(--verde-light); color: var(--verde); }
+.tl-badge.now     { background: var(--azul-light);  color: var(--azul-mid); }
+.tl-badge.next    { background: var(--amber-light); color: var(--amber); }
+
+.aprend-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 2rem;
+}
+@media(max-width:540px){ .aprend-grid { grid-template-columns: 1fr; } }
+.aprend-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1rem 1.1rem;
+}
+.aprend-ico  { font-size: 20px; margin-bottom: .4rem; }
+.aprend-tit  { font-size: 13px; font-weight: 600; color: var(--gray-900); margin-bottom: 4px; }
+.aprend-desc { font-size: 12.5px; color: var(--gray-600); line-height: 1.6; }
+
+.verde-box {
+  background: var(--verde-light);
+  border-left: 3px solid var(--verde);
+  border-radius: 0 var(--r) var(--r) 0;
+  padding: .875rem 1rem;
+  font-size: 13.5px;
+  color: var(--verde);
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+.verde-box strong { font-weight: 600; }
+
+/* ── PRINT ── */
+@media print {
+  .nav-bar, .next-btn, .print-btn, .add-obj-btn, .step-btn { display: none !important; }
+  .section { display: block !important; padding: 0 !important; }
+  body { background: white; }
+  .card, .obj-block, .form-body, .form-header { break-inside: avoid; }
+  .tag-input { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav-bar">
+  <div class="nav-title">CEM · Municipio de Esquina</div>
+  <div class="steps">
+    <button class="step-btn act" onclick="goTo(0,this)">0 · Diagnóstico inicial</button>
+    <button class="step-btn" onclick="goTo(1,this)">1 · Objetivos SMART</button>
+    <button class="step-btn" onclick="goTo(2,this)">2 · Ejemplos municipales</button>
+    <button class="step-btn" onclick="goTo(3,this)">3 · Completar mi área</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════
+     SECCIÓN 0 — DIAGNÓSTICO INICIAL
+════════════════════════════════════════════════════ -->
+<div class="section active" id="sec-diag">
+  <div class="intro-eyebrow">Planificación de gestión · CEM 2025–2027</div>
+  <h1 class="intro-title">Primero, un diagnóstico.<br>Después, objetivos.</h1>
+  <p class="intro-lead">Antes de definir metas, toda gestión necesita entender desde dónde parte. Esta primera etapa — la que atravesamos juntos desde el inicio de la gestión — fue exactamente eso: conocer el territorio, los equipos y los desafíos reales de cada área.</p>
+
+  <div class="diag-pill">10 de diciembre 2023 → hoy · Etapa de diagnóstico</div>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot done"></div>
+      <div class="tl-fecha">Diciembre 2023 — Enero 2024</div>
+      <div class="tl-titulo">Asunción y primeros recorridos</div>
+      <div class="tl-desc">El nuevo gobierno municipal asumió el 10 de diciembre. Las primeras semanas estuvieron dedicadas a reconocer estructuras, personas y procesos en cada secretaría. El CEM inició los primeros contactos con las áreas del Poder Ejecutivo.</div>
+      <span class="tl-badge done">✓ Completado</span>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot done"></div>
+      <div class="tl-fecha">Febrero — Agosto 2024</div>
+      <div class="tl-titulo">Relevamiento de áreas y primeras visitas del CEM</div>
+      <div class="tl-desc">El CEM realizó visitas a las secretarías y sub-áreas del Poder Ejecutivo para identificar sistemas existentes, necesidades de registro y oportunidades de digitalización. Cada área fue mapeando sus desafíos principales.</div>
+      <span class="tl-badge done">✓ Completado</span>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot done"></div>
+      <div class="tl-fecha">Septiembre 2024 — Marzo 2025</div>
+      <div class="tl-titulo">Construcción de herramientas y primeros sistemas</div>
+      <div class="tl-desc">Se desarrollaron los primeros formularios digitales, registros y aplicaciones para las áreas con mayor avance. Se armaron tableros de seguimiento, se capacitó al equipo de campo y se implementaron los primeros operativos de relevamiento en territorio.</div>
+      <span class="tl-badge done">✓ Completado</span>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot now"></div>
+      <div class="tl-fecha">Abril 2025 · Ahora</div>
+      <div class="tl-titulo">Cierre del diagnóstico y definición de objetivos</div>
+      <div class="tl-desc">Con el diagnóstico acumulado, cada área está en condiciones de pasar de la exploración a la planificación. Este taller propone formalizar esa transición: identificar objetivos concretos, medibles y realizables para los próximos meses, el resto de 2025 y el año 2026.</div>
+      <span class="tl-badge now">→ Estamos acá</span>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot next"></div>
+      <div class="tl-fecha">Mayo 2025 en adelante</div>
+      <div class="tl-titulo">Implementación y seguimiento de metas</div>
+      <div class="tl-desc">Las áreas trabajarán con objetivos definidos, indicadores claros y registros específicos. El CEM acompañará el seguimiento y la medición de avances desde el tablero de control municipal.</div>
+      <span class="tl-badge next">Próxima etapa</span>
+    </div>
+
+  </div>
+
+  <div class="info-box" style="margin-bottom:1.5rem">
+    <strong>¿Por qué importa haber hecho este diagnóstico?</strong><br>
+    Porque los mejores objetivos no se inventan: se descubren. Cada área ya tiene información valiosa sobre lo que funciona, lo que falta y lo que es posible mejorar. El diagnóstico fue la base; los objetivos SMART son el siguiente paso natural.
+  </div>
+
+  <p style="font-size:13px;font-weight:600;color:var(--gray-600);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.875rem;">¿Qué aprendimos en esta etapa?</p>
+
+  <div class="aprend-grid">
+    <div class="aprend-card">
+      <div class="aprend-ico">🗂️</div>
+      <div class="aprend-tit">Registros dispersos o inexistentes</div>
+      <div class="aprend-desc">La mayoría de las áreas no contaba con registros digitales sistemáticos. La información existía, pero en formatos difíciles de consultar o compartir.</div>
+    </div>
+    <div class="aprend-card">
+      <div class="aprend-ico">👥</div>
+      <div class="aprend-tit">Equipos con conocimiento tácito</div>
+      <div class="aprend-desc">Los referentes de cada área conocen su territorio en profundidad. El desafío es convertir ese conocimiento en datos consultables y decisiones informadas.</div>
+    </div>
+    <div class="aprend-card">
+      <div class="aprend-ico">📊</div>
+      <div class="aprend-tit">Falta de indicadores de gestión</div>
+      <div class="aprend-desc">Pocas áreas medían su propio desempeño. No había líneas de base claras ni forma de saber si las acciones tenían el impacto esperado.</div>
+    </div>
+    <div class="aprend-card">
+      <div class="aprend-ico">🔗</div>
+      <div class="aprend-tit">Oportunidades de coordinación</div>
+      <div class="aprend-desc">Muchas tareas entre áreas se superponen o podrían complementarse. La digitalización abre la posibilidad de trabajar de forma más articulada.</div>
+    </div>
+  </div>
+
+  <div class="verde-box">
+    <strong>El diagnóstico no termina hoy.</strong> Seguirá siendo parte del trabajo del CEM acompañar a cada área. Pero ya tenemos suficiente información para empezar a planificar con criterio. Eso es lo que vamos a hacer ahora.
+  </div>
+
+  <button class="next-btn" onclick="goTo(1, document.querySelectorAll('.step-btn')[1])">
+    Continuar: ¿Qué son los objetivos SMART? →
+  </button>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SECCIÓN 1 — QUÉ SON LOS OBJETIVOS SMART
+═══════════════════════════════════════════════════ -->
+<div class="section" id="sec-0">
+  <div class="intro-eyebrow">Planificación de gestión 2026–2027</div>
+  <h1 class="intro-title">¿Qué es un objetivo SMART y por qué importa?</h1>
+  <p class="intro-lead">Un objetivo SMART es una herramienta sencilla para definir metas de trabajo de manera clara, medible y realista. Sirve para que tanto el equipo como la conducción municipal sepan exactamente qué se quiere lograr, cómo medirlo y en qué plazo.</p>
+
+  <div class="smart-grid">
+    <div class="smart-cell">
+      <div class="smart-letter">S</div>
+      <div class="smart-word">Específico</div>
+      <div class="smart-desc">¿Qué exactamente se quiere lograr? Cuanto más concreto, mejor. Evitá frases vagas como "mejorar el servicio".</div>
+    </div>
+    <div class="smart-cell">
+      <div class="smart-letter">M</div>
+      <div class="smart-word">Medible</div>
+      <div class="smart-desc">¿Cómo voy a saber que lo logré? Tiene que haber un número, porcentaje, o dato que lo confirme.</div>
+    </div>
+    <div class="smart-cell">
+      <div class="smart-letter">A</div>
+      <div class="smart-word">Alcanzable</div>
+      <div class="smart-desc">¿Es posible con los recursos y el equipo que tengo? Ambicioso pero realista.</div>
+    </div>
+    <div class="smart-cell">
+      <div class="smart-letter">R</div>
+      <div class="smart-word">Relevante</div>
+      <div class="smart-desc">¿Aporta algo real al vecino o a la gestión? El objetivo tiene que tener impacto, no solo actividad.</div>
+    </div>
+    <div class="smart-cell">
+      <div class="smart-letter">T</div>
+      <div class="smart-word">con plazo</div>
+      <div class="smart-desc">¿Para cuándo? Sin fecha límite, no hay urgencia ni posibilidad de evaluar.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ico">✏️</span>La diferencia entre un objetivo vago y uno SMART</div>
+    <p style="font-size:13px;color:var(--gray-600);margin-bottom:1rem">El mismo propósito puede estar bien o mal formulado. Veamos la diferencia:</p>
+
+    <div class="compare-grid">
+      <div class="compare-box mal">
+        <div class="compare-label">❌ Vago — no sirve</div>
+        <div class="compare-text">"<strong>Mejorar la atención en el área de salud.</strong>"<br><br>¿Qué significa mejorar? ¿Cómo lo medimos? ¿Para cuándo? No hay manera de saber si se cumplió.</div>
+      </div>
+      <div class="compare-box bien">
+        <div class="compare-label">✅ SMART — funciona</div>
+        <div class="compare-text">"<strong>Implementar un registro digital de turnos en el Centro Asistencial para el 31 de agosto de 2026</strong>, que cubra el 80% de las consultas registradas."<br><br>Concreto, medible, con fecha y con impacto real.</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="compare-grid">
+      <div class="compare-box mal">
+        <div class="compare-label">❌ Vago — no sirve</div>
+        <div class="compare-text">"<strong>Ordenar el registro de personal municipal.</strong>"<br><br>No dice qué, ni cómo, ni cuándo.</div>
+      </div>
+      <div class="compare-box bien">
+        <div class="compare-label">✅ SMART — funciona</div>
+        <div class="compare-text">"<strong>Completar los legajos digitales del 100% del personal de planta para diciembre 2026</strong>, incluyendo cargo, antigüedad y capacitaciones recibidas."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ico">🗓️</span>Los tres horizontes de planificación</div>
+    <p style="font-size:13px;color:var(--gray-600);margin-bottom:1rem">Vamos a trabajar con tres momentos distintos para organizar bien las prioridades:</p>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <span style="font-size:11px;padding:3px 10px;border-radius:99px;background:var(--verde-light);color:var(--verde);font-family:'DM Mono',monospace;white-space:nowrap;margin-top:2px">6 meses</span>
+        <div style="font-size:14px;color:var(--gray-600)"><strong style="color:var(--gray-900)">Próximos 6 meses (hasta oct. 2026).</strong> Objetivos concretos y accionables ahora. Cosas que ya tenemos en marcha o que podemos arrancar este mes.</div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <span style="font-size:11px;padding:3px 10px;border-radius:99px;background:var(--azul-light);color:var(--azul-mid);font-family:'DM Mono',monospace;white-space:nowrap;margin-top:2px">2026</span>
+        <div style="font-size:14px;color:var(--gray-600)"><strong style="color:var(--gray-900)">Fin de año 2026 (hasta dic. 2026).</strong> Lo que queremos tener consolidado antes de que termine el año. Incluye lo de los 6 meses más objetivos de mayor escala.</div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <span style="font-size:11px;padding:3px 10px;border-radius:99px;background:var(--amber-light);color:var(--amber);font-family:'DM Mono',monospace;white-space:nowrap;margin-top:2px">2027</span>
+        <div style="font-size:14px;color:var(--gray-600)"><strong style="color:var(--gray-900)">Visión 2027.</strong> A dónde queremos llegar en el mediano plazo. Puede ser más ambicioso, pero tiene que seguir siendo realista.</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="next-btn" onclick="goTo(2, document.querySelectorAll('.step-btn')[2])">Ver ejemplos municipales →</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SECCIÓN 2 — EJEMPLOS MUNICIPALES
+═══════════════════════════════════════════════════ -->
+<div class="section" id="sec-1">
+  <div class="intro-eyebrow">Ejemplos prácticos</div>
+  <h1 class="intro-title">Cómo se ve un objetivo SMART en cada área</h1>
+  <p class="intro-lead">Estos ejemplos están pensados para el contexto de Esquina. Hacé clic en cada área para ver los objetivos desarrollados con sus indicadores y registros necesarios.</p>
+
+  <div class="info-box">
+    Cada objetivo incluye: la formulación SMART completa, los indicadores para medirlo, el registro o dato necesario, y el período al que corresponde.
+  </div>
+
+  <!-- Bromatología -->
+  <div class="ejemplo-card">
+    <div class="ejemplo-head" onclick="toggleEj(this)">
+      <div class="ejemplo-area">Bromatología e Higiene</div>
+      <span class="ejemplo-badge">Gobierno</span>
+      <span class="ejemplo-chev">▼</span>
+    </div>
+    <div class="ejemplo-body">
+      <table class="ej-table">
+        <tr><th>Campo</th><th>Detalle</th></tr>
+        <tr><td>Objetivo</td><td>Relevar y registrar el 100% de los locales gastronómicos y comerciales del ejido urbano en un padrón digital, para el 30 de septiembre de 2026.</td></tr>
+        <tr><td>Período</td><td>6 meses / 2026</td></tr>
+        <tr><td>Indicadores</td><td>N° de locales relevados · % sobre total estimado · N° con habilitación vigente · N° sin habilitación</td></tr>
+        <tr><td>Registro necesario</td><td>Planilla digital de locales (a crear) · Padrón de habilitaciones de Comercio</td></tr>
+        <tr><td>Próxima acción</td><td>Definir cuestionario de inspección estándar con CEM</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Personal -->
+  <div class="ejemplo-card">
+    <div class="ejemplo-head" onclick="toggleEj(this)">
+      <div class="ejemplo-area">Personal municipal</div>
+      <span class="ejemplo-badge">Gobierno</span>
+      <span class="ejemplo-chev">▼</span>
+    </div>
+    <div class="ejemplo-body">
+      <table class="ej-table">
+        <tr><th>Campo</th><th>Detalle</th></tr>
+        <tr><td>Objetivo</td><td>Completar el legajo digital del 100% del personal de planta permanente para diciembre de 2026, incluyendo cargo, área, antigüedad y capacitaciones recibidas.</td></tr>
+        <tr><td>Período</td><td>2026</td></tr>
+        <tr><td>Indicadores</td><td>N° de legajos completados · % de personal cargado · N° de brechas de capacitación identificadas</td></tr>
+        <tr><td>Registro necesario</td><td>Base de datos de empleados (a crear) · Recibos de sueldo actuales · Legajos en papel existentes</td></tr>
+        <tr><td>Próxima acción</td><td>Definir formato del legajo digital con CEM y Recursos Humanos</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Turismo -->
+  <div class="ejemplo-card">
+    <div class="ejemplo-head" onclick="toggleEj(this)">
+      <div class="ejemplo-area">Turismo</div>
+      <span class="ejemplo-badge">Turismo</span>
+      <span class="ejemplo-chev">▼</span>
+    </div>
+    <div class="ejemplo-body">
+      <table class="ej-table">
+        <tr><th>Campo</th><th>Detalle</th></tr>
+        <tr><td>Objetivo (6m)</td><td>Registrar y actualizar el 100% de los prestadores turísticos habilitados del municipio en una base de datos digital para julio 2026, con datos de contacto, capacidad y tipo de servicio.</td></tr>
+        <tr><td>Objetivo (2027)</td><td>Contar con un sistema de seguimiento de indicadores de temporada (ocupación, visitantes, ingresos estimados) que permita comparar dos temporadas consecutivas.</td></tr>
+        <tr><td>Indicadores</td><td>N° prestadores registrados · Tasa de ocupación hotelera en temporada · N° consultas turísticas recibidas · Eventos municipales realizados</td></tr>
+        <tr><td>Registro necesario</td><td>Formulario de prestadores (ya creado) · Planilla de seguimiento de temporada · Registro de eventos</td></tr>
+        <tr><td>Próxima acción</td><td>Cruzar formulario completado con padrón oficial del área</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Salud -->
+  <div class="ejemplo-card">
+    <div class="ejemplo-head" onclick="toggleEj(this)">
+      <div class="ejemplo-area">Salud Pública — Registro de Pacientes</div>
+      <span class="ejemplo-badge">Salud</span>
+      <span class="ejemplo-chev">▼</span>
+    </div>
+    <div class="ejemplo-body">
+      <table class="ej-table">
+        <tr><th>Campo</th><th>Detalle</th></tr>
+        <tr><td>Objetivo (6m)</td><td>Diseñar e implementar una ficha de historia clínica digital unificada para el 80% de los pacientes atendidos en el Centro Asistencial, para octubre de 2026.</td></tr>
+        <tr><td>Objetivo (2027)</td><td>Lograr conectividad de datos entre el Centro Asistencial, la Farmacia Municipal y al menos un efector externo (PAMI u hospital) para cruce de información de pacientes.</td></tr>
+        <tr><td>Indicadores</td><td>N° pacientes con historia clínica digital · % sobre total atendido · N° medicamentos registrados por entrega · N° CUD activos seguidos</td></tr>
+        <tr><td>Registro necesario</td><td>Base unificada de pacientes (a diseñar) · Registro de Farmacia · Planilla FINDRISC</td></tr>
+        <tr><td>Próxima acción</td><td>Auditar registros actuales y definir estructura de base con CEM</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Acción Social -->
+  <div class="ejemplo-card">
+    <div class="ejemplo-head" onclick="toggleEj(this)">
+      <div class="ejemplo-area">Asistencia Social</div>
+      <span class="ejemplo-badge">Salud y Acción Social</span>
+      <span class="ejemplo-chev">▼</span>
+    </div>
+    <div class="ejemplo-body">
+      <table class="ej-table">
+        <tr><th>Campo</th><th>Detalle</th></tr>
+        <tr><td>Objetivo (6m)</td><td>Unificar los registros de entrega de asistencia de todas las sub-áreas (CIC, Acción Social, Plan Nutricional) en un único sistema digital para septiembre de 2026.</td></tr>
+        <tr><td>Objetivo (2027)</td><td>Generar un mapa de necesidades territoriales actualizado semestralmente, que permita focalizar recursos según zonas y tipo de demanda.</td></tr>
+        <tr><td>Indicadores</td><td>N° beneficiarios registrados · N° entregas por período · % cobertura escolar asistida · N° zonas relevadas</td></tr>
+        <tr><td>Registro necesario</td><td>GdE_SecSalud_Primarios (ya existente) · Ficha territorial unificada (a diseñar) · Registros de CIC y sub-áreas</td></tr>
+        <tr><td>Próxima acción</td><td>Capacitar agentes territoriales en carga de datos</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <button class="next-btn" onclick="goTo(3, document.querySelectorAll('.step-btn')[3])">Completar mi área →</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SECCIÓN 3 — FORMATO PARA COMPLETAR
+═══════════════════════════════════════════════════ -->
+<div class="section" id="sec-2">
+  <div class="intro-eyebrow">Formato de planificación</div>
+  <h1 class="intro-title">Completá los objetivos de tu área</h1>
+  <p class="intro-lead" style="margin-bottom:1.5rem">Completá los datos de tu área y definí al menos un objetivo por cada horizonte. Podés agregar más con el botón "+". Al terminar, imprimí o guardá el documento.</p>
+
+  <div class="info-box">
+    Tip: si no tenés el número exacto, podés poner una estimación o escribir "a definir". Lo importante es empezar a pensar en términos medibles.
+  </div>
+
+  <!-- Datos del área -->
+  <div class="form-header">
+    <h2>Datos del área</h2>
+    <p>Identificación de la secretaría o dirección que completa este formulario</p>
+  </div>
+  <div class="form-body">
+    <div class="field-row">
+      <div class="field">
+        <label>Secretaría</label>
+        <input type="text" placeholder="Ej: Secretaría de Salud Pública y Acción Social">
+      </div>
+      <div class="field">
+        <label>Dirección / Área específica</label>
+        <input type="text" placeholder="Ej: Centro Asistencial">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Responsable que completa</label>
+        <input type="text" placeholder="Nombre y apellido">
+      </div>
+      <div class="field">
+        <label>Cargo</label>
+        <input type="text" placeholder="Ej: Director/a, Secretario/a">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Fecha de completado</label>
+        <input type="date" id="fecha-form">
+      </div>
+      <div class="field">
+        <label>Equipo del área (cantidad de personas)</label>
+        <input type="text" placeholder="Ej: 4 personas">
+      </div>
+    </div>
+    <div class="field-row full">
+      <div class="field">
+        <label>Descripción breve del área (qué hace, a quién atiende)</label>
+        <textarea placeholder="Ej: El Centro Asistencial brinda atención médica primaria a vecinos de Esquina, con consultas, medicamentos y seguimiento de pacientes crónicos..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE: 6 meses -->
+  <div class="obj-block">
+    <div class="obj-block-head">
+      <div class="obj-block-title">
+        Objetivos próximos 6 meses
+        <span class="period-badge pb-corto">Hasta oct. 2026</span>
+      </div>
+    </div>
+    <div class="obj-block-body" id="block-corto">
+      <!-- Se genera con JS -->
+    </div>
+  </div>
+
+  <!-- BLOQUE: 2026 -->
+  <div class="obj-block">
+    <div class="obj-block-head">
+      <div class="obj-block-title">
+        Objetivos para fin de 2026
+        <span class="period-badge pb-medio">Hasta dic. 2026</span>
+      </div>
+    </div>
+    <div class="obj-block-body" id="block-medio">
+    </div>
+  </div>
+
+  <!-- BLOQUE: 2027 -->
+  <div class="obj-block">
+    <div class="obj-block-head">
+      <div class="obj-block-title">
+        Visión 2027
+        <span class="period-badge pb-largo">Horizonte anual</span>
+      </div>
+    </div>
+    <div class="obj-block-body" id="block-largo">
+    </div>
+  </div>
+
+  <!-- Recursos y obstáculos -->
+  <div class="form-header" style="border-radius:var(--r-lg) var(--r-lg) 0 0;margin-top:1.5rem">
+    <h2>Contexto y condiciones</h2>
+    <p>Información adicional para que el CEM pueda acompañar mejor el proceso</p>
+  </div>
+  <div class="form-body">
+    <div class="field-row full">
+      <div class="field">
+        <label>Recursos actuales disponibles (personal, herramientas, presupuesto estimado)</label>
+        <textarea placeholder="Ej: 2 administrativos, 1 computadora, sin presupuesto propio asignado..."></textarea>
+      </div>
+    </div>
+    <div class="field-row full">
+      <div class="field">
+        <label>Principales obstáculos que anticipás</label>
+        <textarea placeholder="Ej: Falta de conectividad en el área, personal sin capacitación en sistemas, registros en papel difíciles de digitalizar..."></textarea>
+      </div>
+    </div>
+    <div class="field-row full">
+      <div class="field">
+        <label>¿Qué necesitás del CEM para avanzar?</label>
+        <textarea placeholder="Ej: Diseño de formulario digital, capacitación del equipo, definición de indicadores, reunión de seguimiento mensual..."></textarea>
+      </div>
+    </div>
+    <div class="field-row full">
+      <div class="field">
+        <label>Observaciones o comentarios adicionales</label>
+        <textarea placeholder="Cualquier información relevante que quieras agregar..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:2rem">
+    <button class="print-btn" onclick="window.print()">🖨️ Imprimir / Guardar como PDF</button>
+  </div>
+</div>
+
+<script>
+// ── NAVEGACIÓN ──
+function goTo(idx, btn) {
+  document.querySelectorAll('.section').forEach((s,i) => {
+    s.classList.toggle('active', i === idx);
+  });
+  document.querySelectorAll('.step-btn').forEach(b => b.classList.remove('act'));
+  btn.classList.add('act');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ── EJEMPLOS TOGGLE ──
+function toggleEj(head) {
+  const body = head.nextElementSibling;
+  const chev = head.querySelector('.ejemplo-chev');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  body.style.display = isOpen ? 'none' : 'block';
+  chev.classList.toggle('open', !isOpen);
+}
+
+// ── FECHA AUTOMÁTICA ──
+document.getElementById('fecha-form').valueAsDate = new Date();
+
+// ── GENERADOR DE BLOQUES DE OBJETIVO ──
+const BLOCKS = {
+  corto: { container: 'block-corto', count: 0 },
+  medio: { container: 'block-medio', count: 0 },
+  largo: { container: 'block-largo', count: 0 },
+};
+
+function crearObjetivo(blockKey) {
+  const block = BLOCKS[blockKey];
+  block.count++;
+  const n = block.count;
+  const cont = document.getElementById(block.container);
+
+  // quitar botón si existe
+  const oldBtn = cont.querySelector('.add-obj-btn');
+  if (oldBtn) oldBtn.remove();
+
+  const item = document.createElement('div');
+  item.className = 'obj-item';
+  item.innerHTML = `
+    <div class="obj-item-num">Objetivo ${n}</div>
+
+    <div class="obj-sub-label">Formulación del objetivo (redactalo en forma SMART)</div>
+    <textarea class="obj-input ta" placeholder="Ej: Implementar el registro digital de turnos en el área para el 31 de agosto de 2026, cubriendo el 80% de las consultas."></textarea>
+
+    <div class="obj-sub-label">Indicadores para medir el avance</div>
+    <div class="tag-input-wrap" id="tags-${blockKey}-${n}">
+      <input class="tag-input" type="text" placeholder="Escribí un indicador y presioná Enter" onkeydown="addTag(event,'${blockKey}','${n}')">
+    </div>
+
+    <div class="obj-sub-label">Registro o dato necesario para medirlo</div>
+    <input class="obj-input" type="text" placeholder="Ej: Planilla de turnos digital, base de pacientes, padrón de locales...">
+
+    <div class="obj-sub-label">¿Qué hay que hacer primero para arrancar?</div>
+    <input class="obj-input" type="text" placeholder="Ej: Definir el cuestionario con CEM, conseguir la lista de locales del área...">
+
+    <div class="obj-sub-label">Responsable dentro del área</div>
+    <input class="obj-input" type="text" placeholder="Nombre o cargo de quien lleva adelante este objetivo">
+  `;
+  cont.appendChild(item);
+
+  // agregar botón al final
+  const btn = document.createElement('button');
+  btn.className = 'add-obj-btn';
+  btn.textContent = '+ Agregar otro objetivo';
+  btn.onclick = () => crearObjetivo(blockKey);
+  cont.appendChild(btn);
+}
+
+function addTag(e, blockKey, n) {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  const input = e.target;
+  const val = input.value.trim();
+  if (!val) return;
+  const wrap = document.getElementById(`tags-${blockKey}-${n}`);
+  const pill = document.createElement('span');
+  pill.className = 'tag-pill';
+  pill.innerHTML = `${val}<button onclick="this.parentElement.remove()" title="Eliminar">×</button>`;
+  wrap.insertBefore(pill, input);
+  input.value = '';
+}
+
+// Inicializar los tres bloques con un objetivo vacío cada uno
+crearObjetivo('corto');
+crearObjetivo('medio');
+crearObjetivo('largo');
+</script>
+</body>
+</html>
